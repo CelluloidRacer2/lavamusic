@@ -415,7 +415,8 @@
 			"description": "プレイリストに曲を追加します",
 			"options": {
 				"playlist": "追加したいプレイリスト",
-				"song": "追加したい曲"
+				"song": "追加したい曲",
+				"dynamic": "Whether you want a playlist to be added as it is now, or be dynamic and loaded fresh every time it's loaded"
 			},
 			"messages": {
 				"no_playlist": "プレイリストを指定してください",
@@ -499,7 +500,12 @@
 			}
 		},
 		"lyrics": {
-			"description": "Get's the lyrics of the currently playing track"
+			"description": "Get's the lyrics of the currently playing track",
+			"options": {
+				"song": {
+					"description": "The song you want to get lyrics for."
+				}
+			}
 		},
 		"movenode": {
 			"description": "Move the players to a different Lavalink node",

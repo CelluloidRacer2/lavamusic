@@ -275,6 +275,11 @@
 			"errors": {
 				"no_results": "Mevcut parça için şarkı sözleri bulunamadı.",
 				"lyrics_error": "Şarkı sözlerini alırken bir hata oluştu."
+			},
+			"options": {
+				"song": {
+					"description": "The song you want to get lyrics for."
+				}
 			}
 		},
 		"nowplaying": {
@@ -428,7 +433,8 @@
 			"description": "Çalma listesine bir şarkı ekler.",
 			"options": {
 				"playlist": "Eklemek istediğiniz çalma listesi.",
-				"song": "Eklemek istediğiniz şarkı."
+				"song": "Eklemek istediğiniz şarkı.",
+				"dynamic": "Whether you want a playlist to be added as it is now, or be dynamic and loaded fresh every time it's loaded"
 			},
 			"messages": {
 				"no_playlist": "Lütfen bir çalma listesi belirtin.",

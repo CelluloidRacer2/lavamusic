@@ -77,7 +77,6 @@ export default class LoadPlaylist extends Command {
 		let songs: string[] = []
 		// Check if array has entries starting with !
 		for (let entry of entries) {
-			console.log(entry)
 			if (entry.startsWith("!")) {
 				entry = entry.substring(1)
 				let res = await client.manager.search(entry, ctx.author)

@@ -402,7 +402,8 @@
 			"description": "Füge einen Song zur Playlist hinzu",
 			"options": {
 				"playlist": "Die Playlist, zu der du den Song hinzufügen möchtest",
-				"song": "Der Song, den du hinzufügen möchtest"
+				"song": "Der Song, den du hinzufügen möchtest",
+				"dynamic": "Whether you want a playlist to be added as it is now, or be dynamic and loaded fresh every time it's loaded"
 			},
 			"messages": {
 				"no_playlist": "Bitte gib eine Playlist an",
@@ -499,7 +500,12 @@
 			}
 		},
 		"lyrics": {
-			"description": "Get's the lyrics of the currently playing track"
+			"description": "Get's the lyrics of the currently playing track",
+			"options": {
+				"song": {
+					"description": "The song you want to get lyrics for."
+				}
+			}
 		},
 		"movenode": {
 			"description": "Verschiebt die Player zu einem anderen Lavalink-Knoten",

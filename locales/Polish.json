@@ -428,7 +428,8 @@
 			"description": "Dodaje utwór do playlisty",
 			"options": {
 				"playlist": "Playlista, do której chcesz dodać utwór",
-				"song": "Utwór, który chcesz dodać"
+				"song": "Utwór, który chcesz dodać",
+				"dynamic": "Whether you want a playlist to be added as it is now, or be dynamic and loaded fresh every time it's loaded"
 			},
 			"messages": {
 				"no_playlist": "Podaj nazwę playlisty",
@@ -523,6 +524,11 @@
 			"errors": {
 				"no_results": "Nie znaleziono tekstu dla tego utworu.",
 				"lyrics_error": "Wystąpił błąd podczas pobierania tekstu piosenki."
+			},
+			"options": {
+				"song": {
+					"description": "The song you want to get lyrics for."
+				}
 			}
 		},
 		"movenode": {

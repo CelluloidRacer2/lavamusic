@@ -415,7 +415,8 @@
 			"description": "將歌曲新增到播放清單",
 			"options": {
 				"playlist": "您要新增到的播放清單",
-				"song": "您要新增的歌曲"
+				"song": "您要新增的歌曲",
+				"dynamic": "Whether you want a playlist to be added as it is now, or be dynamic and loaded fresh every time it's loaded"
 			},
 			"messages": {
 				"no_playlist": "請提供一個播放清單",
@@ -499,7 +500,12 @@
 			}
 		},
 		"lyrics": {
-			"description": "Get's the lyrics of the currently playing track"
+			"description": "Get's the lyrics of the currently playing track",
+			"options": {
+				"song": {
+					"description": "The song you want to get lyrics for."
+				}
+			}
 		},
 		"movenode": {
 			"description": "Move the players to a different Lavalink node",

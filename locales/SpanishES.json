@@ -402,7 +402,8 @@
 			"description": "Añade una canción a la lista de reproducción",
 			"options": {
 				"playlist": "La lista de reproducción a la que quieres añadir",
-				"song": "La canción que quieres añadir"
+				"song": "La canción que quieres añadir",
+				"dynamic": "Whether you want a playlist to be added as it is now, or be dynamic and loaded fresh every time it's loaded"
 			},
 			"messages": {
 				"no_playlist": "Por favor, proporciona una lista de reproducción",
@@ -499,7 +500,12 @@
 			}
 		},
 		"lyrics": {
-			"description": "Get's the lyrics of the currently playing track"
+			"description": "Get's the lyrics of the currently playing track",
+			"options": {
+				"song": {
+					"description": "The song you want to get lyrics for."
+				}
+			}
 		},
 		"movenode": {
 			"description": "Move the players to a different Lavalink node",
