@@ -1,5 +1,6 @@
 import type { AutocompleteInteraction, GuildMember } from "discord.js";
 import { Command, type Context, type Lavamusic } from "../../structures/index";
+import { TrackInfo } from "lavalink-client";
 
 export default class LoadPlaylist extends Command {
 	constructor(client: Lavamusic) {
@@ -66,10 +67,28 @@ export default class LoadPlaylist extends Command {
 			});
 		}
 
-		const songs = await client.db.getTracksFromPlaylist(
+		// Load from db
+
+		const entries = await client.db.getTracksFromPlaylist(
 			ctx.author?.id!,
 			playlistName,
 		);
+
+		let songs: string[] = []
+		// Check if array has entries starting with !
+		for (let entry of entries) {
+			console.log(entry)
+			if (entry.startsWith("!")) {
+				entry = entry.substring(1)
+				let res = await client.manager.search(entry, ctx.author)
+				let theseTracks: any[] = res.tracks.map((track) => track.encoded)
+
+				if (theseTracks) { songs.push(...theseTracks) }
+			} else {
+				songs.push(entry) // Entry is a song, not a playlist
+			}
+		}
+
 		if (songs.length === 0) {
 			return await ctx.sendMessage({
 				embeds: [

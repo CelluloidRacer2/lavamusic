@@ -485,14 +485,17 @@
 			"description": "Adds a song to the playlist",
 			"options": {
 				"playlist": "The playlist you want to add",
-				"song": "The song you want to add"
+				"song": "The song you want to add",
+				"dynamic": "Whether you want a playlist to be added as it is now, or be dynamic and loaded fresh every time it's loaded"
 			},
 			"messages": {
 				"no_playlist": "Please provide a playlist",
 				"no_song": "Please provide a song",
+				"not_playlist": "That link did not contain a playlist. Please ensure the link has a playlist, or set the dynamic option to false",
 				"playlist_not_found": "That playlist doesn't exist",
 				"no_songs_found": "No songs found",
-				"added": "Added {count} song(s) to {playlist}"
+				"added": "Added {count} song(s) to {playlist}",
+				"addedPlaylist": "Added playlist to {playlist}"
 			}
 		},
 		"create": {
@@ -733,5 +736,5 @@
 	"Leave a guild": "Leave a guild",
 	"List all guilds the bot is in": "List all guilds the bot is in",
 	"Restart the bot": "Restart the bot",
-	"The loop mode you want to set": "The loop mode you want to set"
+	"The loop mode you want to set": "The loop mode you want to set",
 }

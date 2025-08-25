@@ -49,6 +49,12 @@ export default class AddSong extends Command {
 					type: 3,
 					required: true,
 				},
+				{
+					name: "dynamic",
+					description: "cmd.addsong.options.dynamic",
+					type: 5, // Boolean
+					required: false,
+				},
 			],
 		});
 	}
@@ -58,8 +64,11 @@ export default class AddSong extends Command {
 		ctx: Context,
 		args: string[],
 	): Promise<any> {
-		const playlist = args.shift();
-		const song = args.join(" ");
+		// const playlist = args.shift();
+		// const song = args.join(" ");
+		const playlist  = ctx.options.get('playlist')?.value as string;
+		const song      = ctx.options.get('song')?.value as string;
+		const dynamic   = ctx.options.get('dynamic', false)?.value || false as boolean;
 
 		if (!playlist) {
 			return await ctx.sendMessage({
@@ -82,12 +91,24 @@ export default class AddSong extends Command {
 				],
 			});
 		}
+
 		const res = await client.manager.search(song, ctx.author);
 		if (!res) {
 			return await ctx.sendMessage({
 				embeds: [
 					{
 						description: ctx.locale("cmd.addsong.messages.no_songs_found"),
+						color: this.client.color.red,
+					},
+				],
+			});
+		}
+
+		if (dynamic && res.loadType !== "playlist") {
+			return await ctx.sendMessage({
+				embeds: [
+					{
+						description: ctx.locale("cmd.addsong.messages.not_playlist"),
 						color: this.client.color.red,
 					},
 				],
@@ -109,12 +130,13 @@ export default class AddSong extends Command {
 		let trackStrings: any;
 		let count = 0;
 		if (res.loadType === "playlist") {
-			trackStrings = res.tracks.map((track) => track.encoded);
-			count = res.tracks.length;
-		} else if (res.loadType === "track") {
-			trackStrings = [res.tracks[0].encoded];
-			count = 1;
-		} else if (res.loadType === "search") {
+			if (dynamic) {
+				trackStrings = [ "!" + song ]
+			} else {
+				trackStrings = res.tracks.map((track) => track.encoded);
+				count = res.tracks.length;
+			}
+		} else if (res.loadType === "track" || res.loadType === "search") {
 			trackStrings = [res.tracks[0].encoded];
 			count = 1;
 		}
@@ -125,10 +147,11 @@ export default class AddSong extends Command {
 			trackStrings,
 		);
 
+		let messageKey = dynamic ? "cmd.addsong.messages.addedPlaylist" : "cmd.addsong.messages.added"
 		return await ctx.sendMessage({
 			embeds: [
 				{
-					description: ctx.locale("cmd.addsong.messages.added", {
+					description: ctx.locale(messageKey, {
 						playlist: playlistData.name,
 						count,
 					}),
